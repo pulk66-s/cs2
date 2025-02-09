@@ -1,7 +1,8 @@
 CC		= g++
 CFLAGS	= -W -Wall -Wextra -I./src
 SRC		= src/main.cpp \
-		src/Entity.cpp
+		src/Entity.cpp	\
+		src/User.cpp
 OBJ		= $(SRC:.cpp=.o)
 NAME	= cs
 

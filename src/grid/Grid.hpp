@@ -31,8 +31,26 @@ public:
 
         for (int i = x; i < x + w; i++) {
             for (int j = y; j < y + h; j++) {
-                this->grid[x][y] = b;
+                this->grid[j][i] = b;
             }
         } 
     }
+
+    std::vector<std::vector<std::shared_ptr<ABuilding>>> getGrid() const { return this->grid; };
 };
+
+std::ostream& operator<<(std::ostream& os, const Grid& obj) {
+    std::vector<std::vector<std::shared_ptr<ABuilding>>> grid = obj.getGrid();
+
+    for (auto line : grid) {
+        for (std::shared_ptr<ABuilding> b : line) {
+            if (b) {
+                os << b->name()[0];
+            } else {
+                os << " ";
+            }
+        }
+        os << std::endl;
+    }
+    return os;
+}
