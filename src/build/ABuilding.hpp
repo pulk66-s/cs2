@@ -1,25 +1,18 @@
 #pragma once
 
-#include "math/vec.hpp"
+#include "math/Vec.hpp"
 #include "Entity.hpp"
+#include "Collider.hpp"
 #include <string>
 
-class ABuilding : public Entity {
+class ABuilding : public Entity, public RectCollider {
 protected:
-    struct Vec2 _pos;
-    struct Vec2 _dim;
     std::string _name = "";
 
 public:
-    ABuilding(std::string name, struct Vec2 pos, struct Vec2 dim) {
+    ABuilding(std::string name, struct Vec2<int> pos, struct Vec2<unsigned int> dim): RectCollider(pos, dim) {
         this->_name = name;
-        this->_pos = pos;
-        this->_dim = dim;
     }
 
-    int x() const { return this->_pos.x; };
-    int y() const { return this->_pos.y; };
-    int w() const { return this->_dim.x; };
-    int h() const { return this->_dim.y; };
     std::string name() const { return this->_name; };
 };

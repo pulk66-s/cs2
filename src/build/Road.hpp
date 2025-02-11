@@ -1,11 +1,11 @@
 #pragma once
 
 #include "ABuilding.hpp"
-#include "math/vec.hpp"
+#include "math/Vec.hpp"
 
 class Road : public ABuilding {
 public:
-    Road(struct Vec2 pos, struct Vec2 dim): ABuilding("Road", pos, dim) {
+    Road(struct Vec2<int> pos, struct Vec2<unsigned int>): ABuilding("Road", pos, dim) {
         
     }
 };

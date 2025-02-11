@@ -1,11 +1,13 @@
 #include <iostream>
 #include "build/Road.hpp"
 #include "grid/Grid.hpp"
+#include "User.hpp"
 
 int main(void)
 {
     Grid grid;
-    std::shared_ptr<Road> road = std::make_shared<Road>((struct Vec2){ .x=0, .y=0 }, (struct Vec2){ .x=4, .y=1 });
+    User user;
+    std::shared_ptr<Road> road = std::make_shared<Road>({0, 0}, {4, 1});
 
     grid.placeBuilding(road);
     std::cout << grid << std::endl;

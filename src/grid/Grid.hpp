@@ -2,13 +2,16 @@
 
 #include <vector>
 #include <memory>
+#include "zone/AZone.hpp"
 #include "build/ABuilding.hpp"
-#include "math/vec.hpp"
+#include "math/Vec.hpp"
 
 class Grid {
 private:
     struct Vec2 dim = { .x = 100, .y = 100 };
     std::vector<std::vector<std::shared_ptr<ABuilding>>> grid;
+    std::vector<std::shared_ptr<ABuilding>> buildings = {};
+    std::vector<std::shared_ptr<AZone>> zones = {};
 
 public:
     Grid() {
@@ -33,7 +36,12 @@ public:
             for (int j = y; j < y + h; j++) {
                 this->grid[j][i] = b;
             }
-        } 
+        }
+        this->buildings.push_back(b);
+    }
+
+    void placeZone(std::shared_ptr<AZone> zone) {
+        
     }
 
     std::vector<std::vector<std::shared_ptr<ABuilding>>> getGrid() const { return this->grid; };
