@@ -8,7 +8,7 @@
 
 class Grid {
 private:
-    struct Vec2 dim = { .x = 100, .y = 100 };
+    struct Vec2<unsigned int> dim = {100, 100};
     std::vector<std::vector<std::shared_ptr<ABuilding>>> grid;
     std::vector<std::shared_ptr<ABuilding>> buildings = {};
     std::vector<std::shared_ptr<AZone>> zones = {};
@@ -49,8 +49,10 @@ public:
 
 std::ostream& operator<<(std::ostream& os, const Grid& obj) {
     std::vector<std::vector<std::shared_ptr<ABuilding>>> grid = obj.getGrid();
+    int index = 0;
 
     for (auto line : grid) {
+        os << index++ << " ";
         for (std::shared_ptr<ABuilding> b : line) {
             if (b) {
                 os << b->name()[0];

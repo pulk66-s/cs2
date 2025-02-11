@@ -5,5 +5,5 @@
 
 class ResidentialZone : public AZone {
 public:
-    ResidentialZone(struct Vec2 pos, struct Vec2 dim): AZone("residentialZone", pos, dim) {}
+    ResidentialZone(struct Vec2<int> pos, struct Vec2<unsigned int> dim): AZone("residentialZone", pos, dim) {}
 };

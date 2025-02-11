@@ -6,12 +6,17 @@ SRC		= src/main.cpp \
 OBJ		= $(SRC:.cpp=.o)
 NAME	= cs
 
+ifeq ($(OS),Windows_NT)
+    RM = del /F /Q
+endif
+
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(OBJ) -o $(NAME)
 
 clean:
+	echo $(OS)
 	$(RM) $(OBJ)
 
 fclean: clean
